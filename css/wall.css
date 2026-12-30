@@ -1,0 +1,29 @@
+/* Little Notes Wall */
+.wall-section .section-subtitle { margin-top: 6px; }
+.note-wall {
+  position: relative; height: 640px; overflow: hidden;
+  border: 1px solid var(--border-blush); border-radius: 20px; background-color: #fff;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(242,192,207,.28) 0 22px, transparent 22px 44px),
+    repeating-linear-gradient(90deg, rgba(242,192,207,.28) 0 22px, transparent 22px 44px);
+}
+.note {
+  position: absolute; width: clamp(138px, 17vw, 184px); aspect-ratio: 1;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+  padding: 24px 14px 14px; text-align: center;
+  font-family: "Patrick Hand", cursive; font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.25;
+  color: var(--ink); background: var(--note-bg);
+  box-shadow: 0 6px 14px rgba(59,30,26,.14);
+  transform: rotate(var(--tilt));
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: box-shadow var(--t-base), transform var(--t-base);
+}
+.note::before { /* washi tape */
+  content: ""; position: absolute; top: -9px; left: 50%; width: 62px; height: 20px;
+  transform: translateX(-50%) rotate(-3deg); background: rgba(191,78,109,.32);
+}
+.note small { font-size: .8em; color: var(--ink-secondary); }
+.note.is-held { cursor: grabbing; transform: rotate(0) scale(1.06); box-shadow: 0 16px 28px rgba(59,30,26,.22); }
+.note.is-moving { transition: left var(--t-base), top var(--t-base); }
+.wall-actions { display: flex; justify-content: center; margin-top: 16px; }
+@media (max-width: 999px) { .note-wall { height: 600px; } }
