@@ -796,7 +796,7 @@
 
 .story-stage {
   position: relative;
-  width: min(100%, 400px);
+  width: min(100%, 400px, 88svh * 9 / 16);
   aspect-ratio: 9 / 16;
   max-height: 88svh;
   border-radius: var(--radius-lg);
@@ -851,6 +851,7 @@
   gap: 8px;
   font-size: var(--text-sm);
   font-weight: 700;
+  text-shadow: 0 0 4px #fff, 0 0 8px #fff;
 }
 
 .story-header-meta img {
@@ -875,10 +876,8 @@
 }
 
 .story-image {
-  box-sizing: border-box;
   width: 100%;
   height: 100%;
-  padding-top: 64px; /* room for the progress bar and title */
   object-fit: contain;
 }
 
@@ -903,9 +902,10 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 0;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  border: 1px solid rgba(59, 30, 26, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  color: #3b1e1a;
+  box-shadow: 0 2px 8px rgba(59, 30, 26, 0.18);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
