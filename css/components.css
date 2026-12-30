@@ -801,7 +801,10 @@
   max-height: 88svh;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #231210;
+  background-color: #fff5f7;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(242,192,207,.3) 0 22px, transparent 22px 44px),
+    repeating-linear-gradient(90deg, rgba(242,192,207,.3) 0 22px, transparent 22px 44px);
   display: flex;
   flex-direction: column;
 }
@@ -820,14 +823,14 @@
   flex: 1;
   height: 3px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.34);
+  background: rgba(59, 30, 26, 0.22);
   overflow: hidden;
 }
 
 .story-progress-fill {
   height: 100%;
   width: 0%;
-  background: #ffffff;
+  background: #3b1e1a;
 }
 
 .story-header {
@@ -839,7 +842,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #fff;
+  color: #3b1e1a;
 }
 
 .story-header-meta {
@@ -848,7 +851,6 @@
   gap: 8px;
   font-size: var(--text-sm);
   font-weight: 700;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 .story-header-meta img {
@@ -873,9 +875,11 @@
 }
 
 .story-image {
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding-top: 64px; /* room for the progress bar and title */
+  object-fit: contain;
 }
 
 .story-caption {
