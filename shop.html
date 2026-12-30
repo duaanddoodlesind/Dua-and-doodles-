@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — Dua and Doodles</title>
+  <meta name="description" content="Shop journals, planners, bookmarks, notebooks, sticker sheets, and keychains from Dua and Doodles.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero-strip paper-lines">
+      <div class="container">
+        <span class="oval-label">shop</span>
+        <h1 id="shop-heading">Shop Stationery</h1>
+        <p id="shop-subtitle">Explore journals, planners, bookmarks, notebooks, sticker sheets, and keychains.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="shop-controls">
+          <div class="category-chips" id="category-chips" role="tablist" aria-label="Filter by category"></div>
+          <div class="shop-toolbar-right">
+            <div class="shop-search-wrap">
+              <label for="shop-search" class="sr-only">Search products</label>
+              <input id="shop-search" type="search" class="input" placeholder="Search by product name…">
+            </div>
+            <div class="shop-sort-wrap">
+              <label for="shop-sort" class="sr-only">Sort products</label>
+              <select id="shop-sort" class="select">
+                <option value="featured">Featured first</option>
+                <option value="newest">Newest arrivals</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="product-grid" id="shop-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="js/pages/shop.js"></script>
+</body>
+</html>

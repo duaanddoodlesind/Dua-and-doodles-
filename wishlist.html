@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wishlist — Dua and Doodles</title>
+  <meta name="description" content="Your saved stationery favourites at Dua and Doodles.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero-strip paper-lines">
+      <div class="container">
+        <span class="oval-label">saved pieces</span>
+        <h1>Wishlist</h1>
+        <p>Keep track of stationery pieces you love.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="notice" id="wishlist-note" style="margin-bottom:20px" hidden>
+          <span>You're viewing as a guest — wishlist items stay in temporary memory only. <button type="button" class="btn btn-link" data-open-login style="background:none;border:0;padding:0;text-decoration:underline;font-weight:700;cursor:pointer">Sign in with Google</button> to save them permanently.</span>
+        </div>
+        <div class="product-grid" id="wishlist-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="js/pages/wishlist.js"></script>
+</body>
+</html>
