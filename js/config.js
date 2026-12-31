@@ -45,6 +45,7 @@ export const CATEGORIES = [
   { id: "notebooks-notepads", name: "Notebooks & Notepads", shortName: "Notebooks & Notepads" },
   { id: "sticker-sheets", name: "Sticker Sheets", shortName: "Sticker Sheets" },
   { id: "keychains", name: "Keychains", shortName: "Keychains" },
+  { id: "cards", name: "Cards", shortName: "Cards" },
 ];
 
 export const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
