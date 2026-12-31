@@ -18,7 +18,7 @@ async function initAbout() {
   }
 
   if (contactEl) {
-        const lines = [];
+  const lines = [];
     if (s.email || s.contactEmail) {
       const email = String(s.email || s.contactEmail).trim();
       lines.push(`<a class="btn btn-secondary btn-sm" href="mailto:${esc(email)}">${UI_ICONS.mail}<span>${esc(email)}</span></a>`);
