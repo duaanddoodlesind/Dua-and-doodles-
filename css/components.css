@@ -741,22 +741,36 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Star Rating */
+/* Heart Rating (replaces stars site-wide) */
 .stars {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  color: #d68c45;
+  gap: 3px;
+  color: #f4a6be;
 }
 
 .stars svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
+}
+
+.review-hearts-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+  color: #f9c2d3;
+}
+
+.review-hearts-row svg {
+  width: 20px;
+  height: 20px;
 }
 
 .star-picker {
   display: inline-flex;
-  gap: 4px;
+  gap: 5px;
 }
 
 .star-picker button {
@@ -764,18 +778,19 @@
   border: 0;
   padding: 4px;
   cursor: pointer;
-  color: #d7c3be;
+  color: #efe2e7;
   transition: color var(--t-fast), transform var(--t-fast);
 }
 
 .star-picker button.is-on,
 .star-picker button:hover {
-  color: #d68c45;
+  color: #f4a6be;
+  transform: scale(1.08);
 }
 
 .star-picker svg {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
 }
 
 /* Story Viewer Modal (Instagram-style Highlights) */
