@@ -700,3 +700,39 @@
   color: #e6a8ba;
   margin-top: 14px;
 }
+
+/* ---- Scrolling pink announcement bar ---- */
+.announcement-bar.is-marquee {
+  background: var(--bg-blush-mid);
+  color: var(--ink);
+  padding-inline: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  animation: announcement-scroll linear infinite;
+}
+
+.announcement-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.announcement-group span {
+  padding: 0 24px;
+}
+
+@keyframes announcement-scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* People who turned animations off see the text once, without movement */
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar.is-marquee { white-space: normal; }
+  .announcement-track { width: auto; justify-content: center; animation: none; }
+  .announcement-group span[aria-hidden],
+  .announcement-group[aria-hidden] { display: none; }
+}
