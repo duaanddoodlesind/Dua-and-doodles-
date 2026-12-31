@@ -31,7 +31,7 @@ function renderHero(banners) {
           <h1>Dua and Doodles</h1>
           <p class="hero-brand-tagline">Paper &bull; Prayer &bull; Purpose</p>
           <p style="font-size:var(--text-base);color:var(--ink-secondary);max-width:440px">
-            Journals, planners, notebooks, bookmarks, sticker sheets, and keychains crafted for mindful everyday moments.
+            Journals, planners, notebooks, bookmarks, sticker sheets, keychains, and cards crafted for mindful everyday moments.
           </p>
           <div class="hero-actions">
             <a href="shop.html" class="btn btn-primary">Shop All Products</a>
@@ -213,13 +213,89 @@ function renderCollections(collections) {
 function renderReviews(reviews) {
   const section = document.getElementById("reviews-section");
   const grid = document.getElementById("reviews-grid");
+  const heartsEl = document.getElementById("home-review-hearts");
   if (!section || !grid) return;
   if (!reviews.length) {
     section.hidden = true;
     return;
   }
+  if (heartsEl) {
+    heartsEl.innerHTML = Array.from({ length: 5 }).map(() => UI_ICONS.heartFilled).join("");
+  }
   section.hidden = false;
   grid.innerHTML = reviews.slice(0, 6).map((r) => renderReviewCard(r, { showProductLink: true })).join("");
+}
+
+function initJournalSlider() {
+  const deck = document.getElementById("journal-deck");
+  const slides = Array.from(document.querySelectorAll(".journal-slide"));
+  const dots = Array.from(document.querySelectorAll(".journal-dot"));
+  const prevBtn = document.getElementById("journal-prev");
+  const nextBtn = document.getElementById("journal-next");
+  if (!deck || slides.length < 3) return;
+
+  let active = 0;
+  let timer = null;
+  const total = slides.length;
+
+  const paint = (idx) => {
+    active = (idx + total) % total;
+    const prev = (active - 1 + total) % total;
+    const next = (active + 1) % total;
+
+    slides.forEach((el, i) => {
+      el.classList.remove("is-active", "is-prev", "is-next");
+      if (i === active) el.classList.add("is-active");
+      else if (i === prev) el.classList.add("is-prev");
+      else if (i === next) el.classList.add("is-next");
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === active);
+      dot.setAttribute("aria-selected", String(i === active));
+    });
+  };
+
+  const restartAuto = () => {
+    clearInterval(timer);
+    timer = setInterval(() => paint(active + 1), 5200);
+  };
+
+  slides.forEach((el, i) => {
+    el.addEventListener("click", () => {
+      paint(i === active ? active + 1 : i);
+      restartAuto();
+    });
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      paint(i);
+      restartAuto();
+    });
+  });
+
+  prevBtn?.addEventListener("click", () => { paint(active - 1); restartAuto(); });
+  nextBtn?.addEventListener("click", () => { paint(active + 1); restartAuto(); });
+
+  let startX = null;
+  deck.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+    clearInterval(timer);
+  }, { passive: true });
+  deck.addEventListener("touchend", (e) => {
+    if (startX !== null) {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) paint(dx < 0 ? active + 1 : active - 1);
+      startX = null;
+    }
+    restartAuto();
+  }, { passive: true });
+
+  deck.addEventListener("mouseenter", () => clearInterval(timer));
+  deck.addEventListener("mouseleave", restartAuto);
+
+  paint(0);
+  restartAuto();
 }
 
 function renderBrandIntro() {
@@ -235,6 +311,8 @@ async function initHome() {
   // Show subtle skeletons while loading featured row
   const featGrid = document.getElementById("featured-grid");
   if (featGrid) featGrid.innerHTML = renderSkeletonCards(4);
+
+  initJournalSlider();
 
   await bootShell();
   renderCategories();

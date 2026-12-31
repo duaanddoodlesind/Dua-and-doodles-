@@ -65,7 +65,7 @@ async function initShop() {
       subEl.textContent = "Selected favourites from Dua and Doodles.";
     } else {
       headingEl.textContent = "Shop Stationery";
-      subEl.textContent = "Explore journals, planners, bookmarks, notebooks, sticker sheets, and keychains.";
+      subEl.textContent = "Explore journals, planners, bookmarks, notebooks, sticker sheets, keychains, and cards.";
       document.title = "Shop — Dua and Doodles";
     }
   };

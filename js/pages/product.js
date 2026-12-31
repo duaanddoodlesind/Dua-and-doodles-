@@ -91,7 +91,7 @@ async function initProduct() {
           <span class="variant-group-label">Options</span>
           <div class="variant-options" role="radiogroup" aria-label="Product options">
             <button type="button" class="variant-btn ${!selectedVariant ? "is-active" : ""}" data-variant-id="" role="radio" aria-checked="${!selectedVariant}">
-              <span>Original</span>
+              <span>${esc(product.baseOptionLabel || "Original")}</span>
               <span class="v-price">${formatMoney(product.price)}</span>
             </button>
             ${variants
@@ -238,11 +238,13 @@ async function initProduct() {
 
   // Approved reviews section
   if (reviewsRoot) {
+    const fiveHeartsHtml = `<div class="review-hearts-row" aria-hidden="true">${Array.from({ length: 5 }).map(() => UI_ICONS.heartFilled).join("")}</div>`;
     if (!reviews.length) {
       reviewsRoot.innerHTML = `
         <div class="section-header">
           <span class="oval-label">customer reviews</span>
           <h2 class="section-title">Reviews</h2>
+          ${fiveHeartsHtml}
         </div>
         <div class="empty-state">
           <p>No approved reviews yet. Customers who receive a delivered order can share a review from their Orders page.</p>
@@ -253,6 +255,7 @@ async function initProduct() {
         <div class="section-header">
           <span class="oval-label">customer reviews</span>
           <h2 class="section-title">Reviews (${reviews.length})</h2>
+          ${fiveHeartsHtml}
           <p class="section-subtitle">Average rating: ${avg.toFixed(1)} out of 5</p>
         </div>
         <div class="reviews-grid">${reviews.map((r) => renderReviewCard(r)).join("")}</div>`;

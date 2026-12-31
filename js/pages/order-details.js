@@ -228,7 +228,7 @@ function openReviewComposer({ mount, orderId, orderItemId, productId, productNam
     wrap.innerHTML = [1, 2, 3, 4, 5]
       .map(
         (n) =>
-          `<button type="button" data-star="${n}" class="${n <= rating ? "is-on" : ""}" aria-label="${n} star${n === 1 ? "" : "s"}">${UI_ICONS.star}</button>`
+          `<button type="button" data-star="${n}" class="${n <= rating ? "is-on" : ""}" aria-label="${n} heart${n === 1 ? "" : "s"}">${UI_ICONS.heartFilled}</button>`
       )
       .join("");
     wrap.querySelectorAll("[data-star]").forEach((b) => {
