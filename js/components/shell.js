@@ -88,7 +88,7 @@ function renderHeaderHtml() {
       <div class="container">
         <form class="search-form-inline" action="shop.html" method="get" role="search">
           <label for="header-search-input" class="sr-only">Search stationery products</label>
-          <input id="header-search-input" name="q" type="search" placeholder="Search journals, bookmarks, stickers, keychains…">
+          <input id="header-search-input" name="q" type="search" placeholder="Search journals, bookmarks, stickers, keychains, cards…">
           <button type="submit" class="btn btn-primary btn-sm">Search</button>
           <button type="button" class="icon-btn" id="close-search-btn" aria-label="Close search">${UI_ICONS.close}</button>
         </form>
@@ -131,7 +131,7 @@ function renderFooterHtml() {
               <div class="footer-tagline">${esc(DEFAULT_TAGLINE)}</div>
             </div>
           </div>
-          <p class="footer-desc" id="footer-store-desc">Thoughtful stationery and gifts — journals, planners, notebooks, bookmarks, stickers, and keychains.</p>
+          <p class="footer-desc" id="footer-store-desc">Thoughtful stationery and gifts — journals, planners, notebooks, bookmarks, stickers, keychains, and cards.</p>
           ${UI_ICONS.squiggle}
         </div>
 

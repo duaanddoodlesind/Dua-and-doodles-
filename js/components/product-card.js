@@ -71,11 +71,11 @@ export function renderSkeletonCards(count = 4) {
 }
 
 export function renderReviewCard(review, { showProductLink = false } = {}) {
-  const stars = Math.max(1, Math.min(5, Math.round(Number(review.rating || 5))));
-  const starHtml = Array.from({ length: 5 })
+  const rating = Math.max(1, Math.min(5, Math.round(Number(review.rating || 5))));
+  const heartsHtml = Array.from({ length: 5 })
     .map(
       (_, i) =>
-        `<span style="color:${i < stars ? "#d68c45" : "#dfd1cb"}">${UI_ICONS.star}</span>`
+        `<span style="color:${i < rating ? "#f4a6be" : "#efe2e7"}">${UI_ICONS.heartFilled}</span>`
     )
     .join("");
 
@@ -102,7 +102,7 @@ export function renderReviewCard(review, { showProductLink = false } = {}) {
         <div class="review-author">${esc(review.customerName || "Customer")}</div>
         ${dateText ? `<div class="review-date">${esc(dateText)}</div>` : ""}
       </div>
-      <div class="stars" aria-label="${stars} out of 5 stars">${starHtml}</div>
+      <div class="stars" aria-label="${rating} out of 5 hearts">${heartsHtml}</div>
     </div>
     ${review.comment ? `<p class="review-text">${esc(review.comment)}</p>` : ""}
     ${photosHtml}
