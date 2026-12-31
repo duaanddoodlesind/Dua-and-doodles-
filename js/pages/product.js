@@ -139,6 +139,9 @@ async function initProduct() {
               <button type="button" id="qty-inc" aria-label="Increase quantity">+</button>
             </div>
             ${renderWishlistButton(product.id, "pdp-wishlist-inline")}
+            <button type="button" class="btn btn-secondary pdp-share-btn" id="share-product-btn" aria-label="Share this product">
+              ${UI_ICONS.share}<span>Share</span>
+            </button>
           </div>
 
           <div class="pdp-buy-buttons">
@@ -192,6 +195,24 @@ async function initProduct() {
       if (quantity < 99) {
         quantity++;
         root.querySelector("#qty-val").textContent = String(quantity);
+      }
+    };
+
+    root.querySelector("#share-product-btn").onclick = async () => {
+      const url = new URL("product.html", window.location.href);
+      url.searchParams.set("id", productId);
+      const text = `Hey, I found this cute and beautiful product: ${product.name} on Dua and Doodles ✨`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: product.name, text, url: url.href });
+        } else {
+          await navigator.clipboard.writeText(`${text}\n${url.href}`);
+          showToast("Product link copied");
+        }
+      } catch (err) {
+        if (err.name === "AbortError") return; // user closed the share menu
+        showToast("Could not share. Please copy the link from the address bar.", "error");
+        console.error(err);
       }
     };
 
