@@ -400,10 +400,6 @@ function updateShellUI() {
   if (contactEl) {
     const rows = [];
     const wa = sanitizeWhatsAppNumber(s.whatsappNumber || "");
-    if (wa) {
-      rows.push(
-        `<a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${UI_ICONS.phone}<span>WhatsApp: +${esc(wa)}</span></a>`
-      );
     }
     if (s.email || s.contactEmail) {
       const email = String(s.email || s.contactEmail).trim();
