@@ -1354,3 +1354,15 @@
     opacity: 0.4;
   }
 }
+
+/* ---- Product page Share button ---- */
+.pdp-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdp-share-btn svg {
+  width: 18px;
+  height: 18px;
+}
