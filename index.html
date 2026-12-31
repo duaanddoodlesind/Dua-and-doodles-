@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dua and Doodles — Paper · Prayer · Purpose</title>
-  <meta name="description" content="Creative stationery and gift products by Dua and Doodles — journals, planners, notebooks, bookmarks, sticker sheets, and keychains.">
+  <meta name="description" content="Creative stationery and gift products by Dua and Doodles — journals, planners, notebooks, bookmarks, sticker sheets, keychains, and cards.">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@
       </div>
     </section>
 
-    <!-- Shop by Category (5 fixed primary categories) -->
+    <!-- Shop by Category (6 fixed primary categories) -->
     <section class="section" aria-labelledby="cat-heading">
       <div class="container">
         <div class="section-header">
@@ -101,12 +101,45 @@
       </div>
     </section>
 
+    <!-- Muslimah Journal 3-Slide Info Showcase (placed cleanly below products/collections, above footer) -->
+    <section class="section journal-showcase-section" id="journal-slider-section" aria-labelledby="journal-slider-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="oval-label">inside the journal</span>
+          <h2 class="section-title" id="journal-slider-heading">Who is the Muslimah Journal For?</h2>
+        </div>
+        <div class="journal-slider" id="journal-slider" aria-roledescription="carousel" aria-label="Muslimah Journal guide slides">
+          <div class="journal-deck" id="journal-deck">
+            <button type="button" class="journal-slide is-active" data-jslide="0" aria-label="Slide 1 of 3: Who is the Muslimah Journal for?">
+              <img src="images/muslimah-journal/slide-1.jpg" alt="Who is the Muslimah Journal for?" width="723" height="1024" loading="lazy" decoding="async">
+            </button>
+            <button type="button" class="journal-slide is-next" data-jslide="1" aria-label="Slide 2 of 3: The Muslimah Journal is for someone who">
+              <img src="images/muslimah-journal/slide-2.jpg" alt="The Muslimah Journal is for someone who wants to grow through gratitude and consistency" width="723" height="1024" loading="lazy" decoding="async">
+            </button>
+            <button type="button" class="journal-slide is-prev" data-jslide="2" aria-label="Slide 3 of 3: Purpose of The Muslimah Journal">
+              <img src="images/muslimah-journal/slide-3.jpg" alt="The Muslimah Journal is thoughtfully created for spiritual growth" width="723" height="1024" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="journal-controls">
+            <button type="button" class="journal-arrow" id="journal-prev" aria-label="Previous slide">‹</button>
+            <div class="journal-dots" role="tablist" aria-label="Choose slide">
+              <button type="button" class="journal-dot is-active" data-jdot="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+              <button type="button" class="journal-dot" data-jdot="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+              <button type="button" class="journal-dot" data-jdot="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+            </div>
+            <button type="button" class="journal-arrow" id="journal-next" aria-label="Next slide">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Approved Customer Reviews -->
     <section class="section section-cream" id="reviews-section" aria-labelledby="reviews-heading" hidden>
       <div class="container">
         <div class="section-header">
           <span class="oval-label">reviews</span>
           <h2 class="section-title" id="reviews-heading">Kind Words From Customers</h2>
+          <div class="review-hearts-row" aria-hidden="true" id="home-review-hearts"></div>
         </div>
         <div class="reviews-grid" id="reviews-grid"></div>
       </div>
@@ -129,7 +162,7 @@
           <div class="brand-intro-copy">
             <span class="oval-label">our brand</span>
             <h2 class="section-title" id="intro-heading">Paper · Prayer · Purpose</h2>
-            <p id="brand-intro-text">Dua and Doodles creates stationery and gift pieces — journals, planners, notebooks, bookmarks, sticker sheets, and keychains. Update this introduction anytime from store settings.</p>
+            <p id="brand-intro-text">Dua and Doodles creates stationery and gift pieces — journals, planners, notebooks, bookmarks, sticker sheets, keychains, and cards. Update this introduction anytime from store settings.</p>
             <a href="about.html" class="btn btn-secondary">Learn more about us</a>
           </div>
         </div>
