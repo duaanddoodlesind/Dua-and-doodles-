@@ -59,7 +59,7 @@ export async function submitReview({
   if (!state.user) throw new Error("Please sign in to submit a review.");
   const numericRating = parseInt(rating, 10);
   if (!Number.isFinite(numericRating) || numericRating < 1 || numericRating > 5) {
-    throw new Error("Please choose a rating between 1 and 5 stars.");
+    throw new Error("Please choose a rating between 1 and 5 hearts.");
   }
   if (photos.length > 0 && photos.length < IMAGE_LIMITS.reviewPhotosMinIfProvided) {
     throw new Error(`Please add at least ${IMAGE_LIMITS.reviewPhotosMinIfProvided} photos, or remove the photo.`);
