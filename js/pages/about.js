@@ -18,9 +18,7 @@ async function initAbout() {
   }
 
   if (contactEl) {
-    const lines = [];
-    const wa = sanitizeWhatsAppNumber(s.whatsappNumber || "");
-    if (wa) lines.push(`<a class="btn btn-secondary btn-sm" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${UI_ICONS.phone}<span>WhatsApp: +${esc(wa)}</span></a>`);
+        const lines = [];
     if (s.email || s.contactEmail) {
       const email = String(s.email || s.contactEmail).trim();
       lines.push(`<a class="btn btn-secondary btn-sm" href="mailto:${esc(email)}">${UI_ICONS.mail}<span>${esc(email)}</span></a>`);
