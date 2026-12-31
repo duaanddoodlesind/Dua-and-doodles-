@@ -40,6 +40,12 @@ export const CATEGORY_ICONS = {
     <path d="M13 25a7 7 0 0 1 14 0c0 4.5-3.5 7.5-7 9-3.5-1.5-7-4.5-7-9z" fill="#f7d6df"/>
     <path d="M18 24.5h4M20 22.5v4" stroke="#3b1e1a"/>
   </svg>`,
+
+  cards: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10 9l15-3 3 23-15 3z" fill="#f7d6df"/>
+    <rect x="9" y="10" width="18" height="23" rx="2" fill="#ffffff"/>
+    <path d="M14.5 18c.8-1.4 2.8-1.4 3.5 0 .7-1.4 2.7-1.4 3.5 0 1 1.8-.8 3.7-3.5 5.4-2.7-1.7-4.5-3.6-3.5-5.4z" fill="#f7d6df" stroke="none"/>
+  </svg>`,
 };
 
 export const UI_ICONS = {
@@ -48,6 +54,7 @@ export const UI_ICONS = {
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>`,
   user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
   heart: `<svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 20.4s-7.4-4.7-9.5-9.1C.8 7.8 3.2 4 6.9 4c2.1 0 3.7 1.1 5.1 2.8C13.4 5.1 15 4 17.1 4c3.7 0 6.1 3.8 4.4 7.3-2.1 4.4-9.5 9.1-9.5 9.1z"/></svg>`,
+  heartFilled: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.2s-7.2-4.6-9.5-8.9C.7 8.9 2.7 4.4 6.9 4.4c2.1 0 3.7 1.1 5.1 2.9 1.4-1.8 3-2.9 5.1-2.9 4.2 0 6.2 4.5 4.4 7.9-2.3 4.3-9.5 8.9-9.5 8.9z"/></svg>`,
   bag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>`,
   chevronRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>`,
   chevronLeft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg>`,
