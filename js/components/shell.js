@@ -399,8 +399,6 @@ function updateShellUI() {
   const contactEl = document.getElementById("footer-contact-list");
   if (contactEl) {
     const rows = [];
-    const wa = sanitizeWhatsAppNumber(s.whatsappNumber || "");
-    }
     if (s.email || s.contactEmail) {
       const email = String(s.email || s.contactEmail).trim();
       rows.push(`<a href="mailto:${esc(email)}">${UI_ICONS.mail}<span>${esc(email)}</span></a>`);
