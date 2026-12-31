@@ -379,6 +379,7 @@ function updateShellUI() {
     if (text) {
       bar.textContent = text;
       bar.hidden = false;
+      startAnnouncementMarquee(bar, text);
     } else {
       bar.hidden = true;
     }
@@ -680,4 +681,43 @@ export function bootShell() {
   })();
 
   return bootPromise;
+}
+
+/** Scrolls the announcement in one line, at the same speed for short or long text. */
+function startAnnouncementMarquee(bar, text) {
+  const SPEED = 45; // pixels per second: bigger number = faster
+  let lastWidth = 0;
+
+  const build = () => {
+    const track = document.createElement("div");
+    track.className = "announcement-track";
+    const group = document.createElement("div");
+    group.className = "announcement-group";
+    const item = document.createElement("span");
+    item.textContent = text;
+    group.append(item);
+    track.append(group);
+    bar.replaceChildren(track);
+    bar.classList.add("is-marquee");
+
+    // Repeat the text until it fills the screen, so no gap appears
+    lastWidth = bar.clientWidth;
+    const copies = Math.ceil(lastWidth / (item.offsetWidth || lastWidth || 1));
+    for (let i = 0; i < copies; i++) {
+      const copy = item.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      group.append(copy);
+    }
+
+    const second = group.cloneNode(true);
+    second.setAttribute("aria-hidden", "true");
+    track.append(second);
+    track.style.animationDuration = `${group.offsetWidth / SPEED}s`;
+  };
+
+  build();
+  document.fonts?.ready.then(build);
+  window.addEventListener("resize", () => {
+    if (bar.clientWidth !== lastWidth) build();
+  });
 }
