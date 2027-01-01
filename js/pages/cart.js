@@ -71,7 +71,7 @@ async function initCart() {
     root.innerHTML = `
       ${
         !state.user
-          ? `<div class="notice" style="margin-bottom:16px">${UI_ICONS.info}<span>You're browsing as a guest. Guest cart items are held in memory only and disappear if you leave or reload. Sign in with Google to save your cart and check out.</span></div>`
+          ? `<div class="notice" style="margin-bottom:16px">${UI_ICONS.info}<span>You're browsing as a guest. Your cart is saved in this browser — sign in with Google when you're ready to check out.</span></div>`
           : ""
       }
       <div class="split-layout">
