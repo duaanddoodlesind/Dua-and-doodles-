@@ -1,6 +1,6 @@
 /**
  * Wishlist service with Shortbread-inspired heart interaction.
- * - Guest wishlist: transient JS memory ONLY (no localStorage/sessionStorage).
+ * - Guest wishlist: persisted in browser localStorage so items survive reloads until sign-in.
  * - Signed-in wishlist: Cloud Firestore `wishlists/{uid}/items/{productId}`.
  */
 import {
@@ -15,12 +15,52 @@ import {
 } from "../firebase.js";
 import { state, emitState } from "../state.js";
 
+const GUEST_WISHLIST_KEY = "dd_guest_wishlist_v1";
+
+function readGuestWishlist() {
+  try {
+    const raw = window.localStorage.getItem(GUEST_WISHLIST_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return Array.from(new Set(parsed.map((id) => String(id || "").trim()).filter(Boolean)));
+  } catch {
+    return [];
+  }
+}
+
+function writeGuestWishlist(items) {
+  try {
+    const arr = Array.from(new Set(Array.from(items || []).map((id) => String(id || "").trim()).filter(Boolean)));
+    if (arr.length === 0) {
+      window.localStorage.removeItem(GUEST_WISHLIST_KEY);
+    } else {
+      window.localStorage.setItem(GUEST_WISHLIST_KEY, JSON.stringify(arr));
+    }
+  } catch {
+    // Ignore storage quota/privacy-mode errors; in-memory wishlist still works.
+  }
+}
+
+function clearGuestWishlist() {
+  try {
+    window.localStorage.removeItem(GUEST_WISHLIST_KEY);
+  } catch {
+    // Ignore storage access errors.
+  }
+}
+
+// Hydrate guest wishlist on page load before auth resolves (empty once signed in & merged).
+if (!state.user && state.wishlist.size === 0) {
+  state.wishlist = new Set(readGuestWishlist());
+}
+
 export async function syncWishlistOnSignIn(user) {
   if (!user) return;
   const colRef = collection(db, "wishlists", user.uid, "items");
   const snap = await getDocs(colRef);
   const savedIds = snap.docs.map((d) => d.id);
-  const guestIds = Array.from(state.wishlist);
+  const guestIds = Array.from(new Set([...readGuestWishlist(), ...Array.from(state.wishlist)]));
 
   const batch = writeBatch(db);
   let hasWrites = false;
@@ -35,6 +75,7 @@ export async function syncWishlistOnSignIn(user) {
   }
   if (hasWrites) await batch.commit();
 
+  clearGuestWishlist();
   state.wishlist = new Set([...savedIds, ...guestIds]);
   emitState("wishlist");
 }
@@ -75,6 +116,8 @@ export async function toggleWishlistItem(productId, buttonEl = null) {
     } catch (err) {
       console.error("[wishlist.toggle]", err);
     }
+  } else {
+    writeGuestWishlist(state.wishlist);
   }
   return nextActive;
 }

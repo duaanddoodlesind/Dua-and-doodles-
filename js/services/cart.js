@@ -1,8 +1,8 @@
 /**
  * Cart service:
- * - Guest cart: transient JavaScript memory ONLY (never localStorage/sessionStorage).
+ * - Guest cart: persisted in browser localStorage so items survive reloads until sign-in.
  * - Signed-in cart: Cloud Firestore `carts/{uid}/items/{itemId}`.
- * - Merges guest in-memory items on Google Sign-In without duplicates.
+ * - Merges guest cart items on Google Sign-In without duplicates.
  * - Always resolves live prices & variant replacements from Firestore.
  * - Zero stock tracking or out-of-stock restrictions.
  */
@@ -19,6 +19,58 @@ import {
 import { state, emitState } from "../state.js";
 import { getProductById, loadProductVariants, getShippingCharge } from "./store.js";
 
+const GUEST_CART_KEY = "dd_guest_cart_v1";
+
+function sanitizeGuestCart(raw) {
+  const clean = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
+  for (const [key, item] of Object.entries(raw)) {
+    if (!item || typeof item !== "object" || !item.productId) continue;
+    const productId = String(item.productId).trim();
+    if (!productId) continue;
+    const variantId = item.variantId ? String(item.variantId).trim() : null;
+    const qty = Math.max(1, Math.min(99, parseInt(item.qty ?? item.quantity ?? 1, 10) || 1));
+    clean[key] = { productId, variantId, qty };
+  }
+  return clean;
+}
+
+function readGuestCart() {
+  try {
+    const raw = window.localStorage.getItem(GUEST_CART_KEY);
+    if (!raw) return {};
+    return sanitizeGuestCart(JSON.parse(raw));
+  } catch {
+    return {};
+  }
+}
+
+function writeGuestCart(cartObj) {
+  try {
+    const clean = sanitizeGuestCart(cartObj);
+    if (Object.keys(clean).length === 0) {
+      window.localStorage.removeItem(GUEST_CART_KEY);
+    } else {
+      window.localStorage.setItem(GUEST_CART_KEY, JSON.stringify(clean));
+    }
+  } catch {
+    // Ignore storage quota/privacy-mode errors; in-memory cart still works.
+  }
+}
+
+function clearGuestCart() {
+  try {
+    window.localStorage.removeItem(GUEST_CART_KEY);
+  } catch {
+    // Ignore storage access errors.
+  }
+}
+
+// Hydrate guest cart on page load before auth resolves (empty once signed in & merged).
+if (!state.user && Object.keys(state.cart).length === 0) {
+  state.cart = readGuestCart();
+}
+
 export function makeCartKey(productId, variantId = null) {
   return `${productId}_${variantId || "base"}`;
 }
@@ -28,7 +80,7 @@ export async function syncCartOnSignIn(user) {
   const colRef = collection(db, "carts", user.uid, "items");
   const snap = await getDocs(colRef);
 
-  const guestEntries = { ...state.cart };
+  const guestEntries = { ...readGuestCart(), ...state.cart };
   const merged = {};
 
   for (const d of snap.docs) {
@@ -70,13 +122,17 @@ export async function syncCartOnSignIn(user) {
   }
 
   if (hasWrites) await batch.commit();
+  clearGuestCart();
   state.cart = merged;
   emitState("cart");
 }
 
 async function persistItem(key) {
   emitState("cart");
-  if (!state.user) return;
+  if (!state.user) {
+    writeGuestCart(state.cart);
+    return;
+  }
   const ref = doc(db, "carts", state.user.uid, "items", key);
   const item = state.cart[key];
   if (item) {
@@ -124,6 +180,7 @@ export async function removeCartItem(key) {
 export async function clearCart() {
   const keys = Object.keys(state.cart);
   state.cart = {};
+  clearGuestCart();
   emitState("cart");
   if (!state.user || keys.length === 0) return;
   const batch = writeBatch(db);
